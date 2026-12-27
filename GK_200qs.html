@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>200 Interactive MCQs — Computer Operator 5th Level (Units 1.1–1.10)</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  .font-ne { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+  .opt-btn { transition: all 0.14s ease; }
+  .opt-btn:hover:not(:disabled) { border-color: #0f766e; background-color: #f0fdfa; }
+  .nav-dot { transition: all 0.12s ease; }
+  .nav-dot:hover { transform: scale(1.08); }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight truncate">Computer Operator 5th Level · 200 Interactive MCQs</h1>
+        <p class="text-xs text-slate-500">Paper I, Section A (Units 1.1–1.10) · Bilingual EN/NE · Updated Dec 2026</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="timer-display" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 font-mono text-sm font-semibold">00:00</span>
+        <button id="timer-toggle" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-100">Start</button>
+        <button id="timer-reset" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-medium hover:bg-slate-100">Reset Timer</button>
+        <button id="palette-toggle" class="px-3 py-1 rounded-lg bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800">Navigator (200)</button>
+      </div>
+    </div>
+
+    <!-- Live Stats Strip -->
+    <div class="bg-slate-50 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-4">
+          <span>Showing: <strong id="stat-total" class="text-slate-900">200</strong></span>
+          <span>Answered: <strong id="stat-answered" class="text-teal-700">0</strong></span>
+          <span>Correct: <strong id="stat-correct" class="text-emerald-700">0</strong></span>
+          <span>Wrong: <strong id="stat-wrong" class="text-rose-700">0</strong></span>
+          <span>Accuracy: <strong id="stat-acc" class="text-slate-900">0%</strong></span>
+          <span>Flagged: <strong id="stat-flagged" class="text-amber-600">0</strong></span>
+        </div>
+        <div class="w-full sm:w-44 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-teal-600 transition-all duration-200" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-7xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- Controls Toolbar -->
+    <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 mb-5 shadow-sm flex flex-col gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="unit-filter" aria-label="Filter by unit" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-600">
+          <option value="ALL">All Units (1.1–1.10 · 200 Qs)</option>
+          <option value="1.1">1.1 Geography &amp; Resources (20)</option>
+          <option value="1.2">1.2 History, Culture &amp; Society (20)</option>
+          <option value="1.3">1.3 Economy &amp; 16th Plan (20)</option>
+          <option value="1.4">1.4 Biodiversity, SDGs &amp; Pop. (20)</option>
+          <option value="1.5">1.5 Science &amp; Technology (20)</option>
+          <option value="1.6">1.6 Health, Disease &amp; Nutrition (20)</option>
+          <option value="1.7">1.7 Constitution (Parts 1–5) (20)</option>
+          <option value="1.8">1.8 United Nations &amp; Agencies (20)</option>
+          <option value="1.9">1.9 Regional Orgs (SAARC/BIMSTEC/ASEAN/EU) (20)</option>
+          <option value="1.10">1.10 Current Affairs Dec 2026 (20)</option>
+        </select>
+
+        <select id="status-filter" aria-label="Filter by status" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-600">
+          <option value="ALL">All Questions</option>
+          <option value="UNANSWERED">Unanswered Only</option>
+          <option value="WRONG">Wrong Answers Only</option>
+          <option value="FLAGGED">Flagged Only (★)</option>
+        </select>
+
+        <select id="lang-mode" aria-label="Language mode" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-600">
+          <option value="BOTH">English + नेपाली</option>
+          <option value="EN">English Only</option>
+          <option value="NE">नेपाली मात्र</option>
+        </select>
+
+        <select id="quiz-mode" aria-label="Quiz mode" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-600">
+          <option value="PRACTICE">Practice Mode (Instant Check)</option>
+          <option value="EXAM">Exam Mode (Submit to Grade)</option>
+        </select>
+
+        <input id="search-input" type="search" placeholder="Search keyword (EN/नेपाली)..." class="flex-1 min-w-[180px] px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600">
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="shuffle-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold">Shuffle Order</button>
+          <button id="reset-btn" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">Reset Answers</button>
+          <button id="submit-exam-btn" class="hidden px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold">Submit &amp; Grade Exam</button>
+        </div>
+        <div class="text-xs text-slate-500">View: <strong id="page-range">1–20</strong> of <strong id="page-total">200</strong></div>
+      </div>
+    </div>
+
+    <!-- In-page Banner / Toast -->
+    <div id="notice-banner" class="hidden mb-4 p-3 rounded-xl border text-sm font-medium flex items-center justify-between gap-3">
+      <span id="notice-text"></span>
+      <div id="notice-actions" class="flex items-center gap-2"></div>
+    </div>
+
+    <!-- Questions Container -->
+    <div id="questions-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
+    <!-- Pagination -->
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3">
+      <button id="prev-page" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold hover:bg-slate-100 disabled:opacity-40">← Previous</button>
+      <div class="text-sm text-slate-600">Page <strong id="curr-page">1</strong> / <strong id="total-pages">10</strong></div>
+      <button id="next-page" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 disabled:opacity-40">Next →</button>
+    </div>
+  </div>
+
+  <!-- Question Navigator Drawer Modal -->
+  <div id="palette-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">Question Navigator (1–200)</h2>
+          <p class="text-xs text-slate-500">Tap any number to jump directly to that question</p>
+        </div>
+        <button id="palette-close" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-sm font-semibold">Close</button>
+      </div>
+      <div class="px-5 py-2 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-3 text-xs">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Correct</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>Wrong</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500 inline-block"></span>Selected (Exam)</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded ring-2 ring-amber-400 bg-white inline-block"></span>Flagged</span>
+      </div>
+      <div id="palette-grid" class="p-4 overflow-y-auto grid grid-cols-8 sm:grid-cols-10 gap-1.5"></div>
+    </div>
+  </div>
+
+<script>
+const RAW_QUESTIONS = [{"id": 1, "unit": "1.1", "q_en": "What is the total area of Nepal as per the new official map?", "q_ne": "नेपालको नयाँ आधिकारिक नक्सा अनुसार कुल क्षेत्रफल कति छ?", "opts": ["147,181 sq. km", "147,516 sq. km", "147,641 sq. km", "148,181 sq. km"], "ans": 1}, {"id": 2, "unit": "1.1", "q_en": "Which is the longest river of Nepal?", "q_ne": "नेपालको सबैभन्दा लामो नदी कुन हो?", "opts": ["Sapta Koshi", "Narayani", "Karnali", "Mahakali"], "ans": 2}, {"id": 3, "unit": "1.1", "q_en": "Which river system is the largest in Nepal by catchment area?", "q_ne": "जलप्रवाह क्षेत्रका आधारमा नेपालको सबैभन्दा ठूलो नदी प्रणाली कुन हो?", "opts": ["Koshi", "Gandaki", "Karnali", "Mahakali"], "ans": 0}, {"id": 4, "unit": "1.1", "q_en": "Which river basin is the deepest in Nepal?", "q_ne": "नेपालको सबैभन्दा गहिरो नदी प्रणाली कुन हो?", "opts": ["Koshi", "Gandaki (Narayani)", "Karnali", "Babai"], "ans": 1}, {"id": 5, "unit": "1.1", "q_en": "Which is the deepest lake in Nepal?", "q_ne": "नेपालको सबैभन्दा गहिरो ताल कुन हो?", "opts": ["Rara", "Fewa", "Phoksundo", "Tilicho"], "ans": 2}, {"id": 6, "unit": "1.1", "q_en": "Which is the largest lake in Nepal?", "q_ne": "नेपालको सबैभन्दा ठूलो ताल कुन हो?", "opts": ["Rara (Mugu)", "Shey-Phoksundo", "Gosainkunda", "Begnas"], "ans": 0}, {"id": 7, "unit": "1.1", "q_en": "Which lake is located at the highest altitude in Nepal (4,919 m)?", "q_ne": "नेपालमा सबैभन्दा अग्लो स्थानमा रहेको ताल कुन हो?", "opts": ["Rara", "Tilicho (Manang)", "Phoksundo", "Gosainkunda"], "ans": 1}, {"id": 8, "unit": "1.1", "q_en": "What is the official height of Mount Everest announced in 2020?", "q_ne": "सन् २०२० मा घोषित सगरमाथाको आधिकारिक उचाइ कति हो?", "opts": ["8,848.00 m", "8,848.86 m", "8,849.20 m", "8,850.00 m"], "ans": 1}, {"id": 9, "unit": "1.1", "q_en": "How many of the world's 14 peaks above 8,000 m lie in Nepal?", "q_ne": "विश्वका ८,००० मि. भन्दा अग्ला १४ हिमालमध्ये कति नेपालमा छन्?", "opts": ["6", "7", "8", "9"], "ans": 2}, {"id": 10, "unit": "1.1", "q_en": "What is the average east–west length of Nepal?", "q_ne": "नेपालको औसत पूर्व–पश्चिम लम्बाइ कति छ?", "opts": ["685 km", "785 km", "885 km", "985 km"], "ans": 2}, {"id": 11, "unit": "1.1", "q_en": "What is the average north–south width of Nepal?", "q_ne": "नेपालको औसत उत्तर–दक्षिण चौडाइ कति छ?", "opts": ["145 km", "193 km", "241 km", "293 km"], "ans": 1}, {"id": 12, "unit": "1.1", "q_en": "What percentage of Nepal's area is covered by the Himalayan region?", "q_ne": "नेपालको कुल क्षेत्रफलमध्ये हिमाली प्रदेशले कति प्रतिशत ओगटेको छ?", "opts": ["15%", "17%", "68%", "23%"], "ans": 0}, {"id": 13, "unit": "1.1", "q_en": "What percentage of Nepal's area is covered by the Hill region?", "q_ne": "नेपालको कुल क्षेत्रफलमध्ये पहाडी प्रदेशले कति प्रतिशत ओगटेको छ?", "opts": ["15%", "17%", "68%", "52%"], "ans": 2}, {"id": 14, "unit": "1.1", "q_en": "What percentage of Nepal's area is covered by the Terai region?", "q_ne": "नेपालको कुल क्षेत्रफलमध्ये तराई प्रदेशले कति प्रतिशत ओगटेको छ?", "opts": ["15%", "17%", "23%", "68%"], "ans": 1}, {"id": 15, "unit": "1.1", "q_en": "How many Metropolitan Cities are there in Nepal?", "q_ne": "नेपालमा जम्मा कति वटा महानगरपालिका रहेका छन्?", "opts": ["4", "5", "6", "11"], "ans": 2}, {"id": 16, "unit": "1.1", "q_en": "How many total Local Levels exist in Nepal?", "q_ne": "नेपालमा जम्मा कति स्थानीय तह रहेका छन्?", "opts": ["744", "753", "760", "773"], "ans": 1}, {"id": 17, "unit": "1.1", "q_en": "Which was the first National Park established in Nepal (2030 BS)?", "q_ne": "नेपालमा स्थापना भएको पहिलो राष्ट्रिय निकुञ्ज कुन हो?", "opts": ["Sagarmatha", "Chitwan", "Bardiya", "Rara"], "ans": 1}, {"id": 18, "unit": "1.1", "q_en": "How many National Parks are there in Nepal?", "q_ne": "नेपालमा जम्मा कति वटा राष्ट्रिय निकुञ्ज छन्?", "opts": ["10", "11", "12", "14"], "ans": 2}, {"id": 19, "unit": "1.1", "q_en": "What is Nepal's theoretical hydropower generation potential?", "q_ne": "नेपालको सैद्धान्तिक जलविद्युत् उत्पादन क्षमता कति छ?", "opts": ["42,000 MW", "55,000 MW", "83,000 MW", "100,000 MW"], "ans": 2}, {"id": 20, "unit": "1.1", "q_en": "Which district hosts Nepal's only hunting reserve (Dhorpatan)?", "q_ne": "ढोरपाटन शिकार आरक्ष कुन-कुन जिल्लामा फैलिएको छ (मुख्य जिल्ला)?", "opts": ["Baglung/Rukum/Myagdi", "Chitwan/Parsa", "Dolpa/Mugu", "Bardiya/Banke"], "ans": 0}, {"id": 21, "unit": "1.2", "q_en": "Who was the first king of the Kirat dynasty in Nepal?", "q_ne": "नेपालमा किरात वंशका प्रथम राजा को थिए?", "opts": ["Bhuktaman", "Yalambar", "Gasti", "Mandev"], "ans": 1}, {"id": 22, "unit": "1.2", "q_en": "Which era is known as the 'Golden Age' of Nepali history?", "q_ne": "नेपालको इतिहासमा कुन काललाई 'स्वर्णयुग' भनिन्छ?", "opts": ["Kirat", "Licchavi", "Malla", "Shah"], "ans": 1}, {"id": 23, "unit": "1.2", "q_en": "Who built the famous Kailashkut Bhawan during the Licchavi era?", "q_ne": "लिच्छविकालमा प्रसिद्ध कैलाशकूट भवन कसले निर्माण गरेका थिए?", "opts": ["Mandev", "Amshuverma", "Narendra Dev", "Jayasthiti Malla"], "ans": 1}, {"id": 24, "unit": "1.2", "q_en": "Which Malla king introduced wide social and occupational reforms in the Valley?", "q_ne": "काठमाडौं उपत्यकामा सामाजिक र व्यावसायिक सुधार गर्ने मल्ल राजा को हुन्?", "opts": ["Pratap Malla", "Jayasthiti Malla", "Siddhinarsingh Malla", "Bhupatindra Malla"], "ans": 1}, {"id": 25, "unit": "1.2", "q_en": "Who started the unification campaign of modern Nepal from Gorkha?", "q_ne": "आधुनिक नेपालको एकीकरण अभियान कसले सुरु गरेका थिए?", "opts": ["Narabhupal Shah", "Prithvi Narayan Shah", "Bahadur Shah", "Rajendra Laxmi"], "ans": 1}, {"id": 26, "unit": "1.2", "q_en": "In which BS year did Prithvi Narayan Shah conquer Nuwakot?", "q_ne": "पृथ्वीनारायण शाहले नुवाकोट कहिले विजय गरेका थिए?", "opts": ["1799 BS", "1801 BS", "1814 BS", "1825 BS"], "ans": 1}, {"id": 27, "unit": "1.2", "q_en": "In which AD year was the Treaty of Sugauli signed?", "q_ne": "सुगौली सन्धि कुन वर्षमा भएको थियो?", "opts": ["1814 AD", "1816 AD", "1820 AD", "1846 AD"], "ans": 1}, {"id": 28, "unit": "1.2", "q_en": "Which incident began the 104-year Rana regime in Nepal (1903 BS)?", "q_ne": "वि.सं. १९०३ मा १०४ वर्षे राणा शासन कुन घटनाबाट सुरु भयो?", "opts": ["Bhandarkhal Parva", "Kot Parva", "Alau Parva", "Library Parva"], "ans": 1}, {"id": 29, "unit": "1.2", "q_en": "Who was the first Rana Prime Minister of Nepal?", "q_ne": "नेपालका प्रथम राणा प्रधानमन्त्री को थिए?", "opts": ["Bir Shumsher", "Chandra Shumsher", "Jung Bahadur Rana", "Padma Shumsher"], "ans": 2}, {"id": 30, "unit": "1.2", "q_en": "When did the Rana regime end in Nepal?", "q_ne": "नेपालमा राणा शासनको अन्त्य कहिले भयो?", "opts": ["2007 Falgun 7", "2015 Falgun 7", "2017 Poush 1", "2046 Chaitra 26"], "ans": 0}, {"id": 31, "unit": "1.2", "q_en": "Who was the first democratically elected Prime Minister of Nepal?", "q_ne": "नेपालका प्रथम जननिर्वाचित प्रधानमन्त्री को थिए?", "opts": ["Matrika P. Koirala", "B.P. Koirala", "Tanka P. Acharya", "Surya Bahadur Thapa"], "ans": 1}, {"id": 32, "unit": "1.2", "q_en": "When was multiparty democracy restored after People's Movement I?", "q_ne": "जनआन्दोलन १ पछि बहुदलीय प्रजातन्त्र कहिले पुनर्स्थापना भयो?", "opts": ["2046 Chaitra 26", "2047 Kartik 23", "2063 Baisakh 11", "2065 Jestha 15"], "ans": 0}, {"id": 33, "unit": "1.2", "q_en": "When was Nepal declared a Federal Democratic Republic?", "q_ne": "नेपाललाई संघीय लोकतान्त्रिक गणतन्त्र कहिले घोषणा गरियो?", "opts": ["2063 Jestha 4", "2065 Jestha 15", "2072 Ashoj 3", "2046 Chaitra 26"], "ans": 1}, {"id": 34, "unit": "1.2", "q_en": "How many UNESCO World Heritage Sites are in Nepal?", "q_ne": "नेपालमा युनेस्को विश्व सम्पदा सूचीमा परेका सम्पदा कति वटा छन्?", "opts": ["8", "9", "10", "12"], "ans": 2}, {"id": 35, "unit": "1.2", "q_en": "Which two natural sites in Nepal are UNESCO World Heritage Sites?", "q_ne": "युनेस्को सूचीमा परेका नेपालका २ प्राकृतिक सम्पदा कुन-कुन हुन्?", "opts": ["Chitwan & Bardiya", "Chitwan & Sagarmatha", "Rara & Sagarmatha", "Koshi & Chitwan"], "ans": 1}, {"id": 36, "unit": "1.2", "q_en": "In which year was Sagarmatha National Park listed as a World Heritage Site?", "q_ne": "सगरमाथा राष्ट्रिय निकुञ्ज कहिले विश्व सम्पदा सूचीमा सूचीकृत भयो?", "opts": ["1976", "1979", "1984", "1997"], "ans": 1}, {"id": 37, "unit": "1.2", "q_en": "In which year was Chitwan National Park listed as a World Heritage Site?", "q_ne": "चितवन राष्ट्रिय निकुञ्ज कहिले विश्व सम्पदा सूचीमा सूचीकृत भयो?", "opts": ["1973", "1979", "1984", "1990"], "ans": 2}, {"id": 38, "unit": "1.2", "q_en": "According to Census 2078 BS, how many castes/ethnic groups live in Nepal?", "q_ne": "जनगणना २०७८ अनुसार नेपालमा कति जातजाति रहेका छन्?", "opts": ["125", "126", "142", "150"], "ans": 2}, {"id": 39, "unit": "1.2", "q_en": "According to Census 2078 BS, how many mother tongues are spoken in Nepal?", "q_ne": "जनगणना २०७८ अनुसार नेपालमा बोलिने मातृभाषाको संख्या कति छ?", "opts": ["123", "124", "125", "142"], "ans": 1}, {"id": 40, "unit": "1.2", "q_en": "Which religion has the largest following in Nepal (Census 2078 BS)?", "q_ne": "जनगणना २०७८ अनुसार नेपालमा सबैभन्दा बढी मानिने धर्म कुन हो?", "opts": ["Buddhism", "Hinduism", "Islam", "Kirat"], "ans": 1}, {"id": 41, "unit": "1.3", "q_en": "In which BS year did Nepal launch its First Five-Year Plan?", "q_ne": "नेपालमा प्रथम पञ्चवर्षीय योजना वि.सं. कति सालमा सुरु भयो?", "opts": ["2007 BS", "2010 BS", "2013 BS", "2019 BS"], "ans": 2}, {"id": 42, "unit": "1.3", "q_en": "What is the implementation period of Nepal's 16th Periodic Plan?", "q_ne": "नेपालको चालु सोह्रौं आवधिक योजनाको अवधि कुन हो?", "opts": ["2079/80–2083/84", "2080/81–2084/85", "2081/82–2085/86", "2082/83–2086/87"], "ans": 2}, {"id": 43, "unit": "1.3", "q_en": "What is the core vision slogan of the 16th Periodic Plan?", "q_ne": "सोह्रौं आवधिक योजनाको मूल सोच/नारा के हो?", "opts": ["Green & Digital Nepal", "Good Governance, Social Justice, and Prosperity", "Inclusive Growth First", "Prosperous Rural Nepal"], "ans": 1}, {"id": 44, "unit": "1.3", "q_en": "What is Nepal's Long-Term Vision 2100 BS slogan?", "q_ne": "नेपालको दीर्घकालीन सोच २१०० को मूल नारा के हो?", "opts": ["Prosperous Nepal, Happy Nepali", "Social Justice for All", "Smart & Green Nepal", "Peace and Prosperity"], "ans": 0}, {"id": 45, "unit": "1.3", "q_en": "What is the 16th Plan target for average annual economic growth rate?", "q_ne": "सोह्रौं योजनामा औसत वार्षिक आर्थिक वृद्धिदरको लक्ष्य कति छ?", "opts": ["5.5%", "6.5%", "7.3%", "9.6%"], "ans": 2}, {"id": 46, "unit": "1.3", "q_en": "What was the baseline economic growth rate (FY 2079/80) in the 16th Plan?", "q_ne": "सोह्रौं योजना अनुसार आ.व. २०७९/८० को आधारभूत आर्थिक वृद्धिदर कति थियो?", "opts": ["2.1%", "3.5%", "5.0%", "6.2%"], "ans": 1}, {"id": 47, "unit": "1.3", "q_en": "To what percentage does the 16th Plan aim to reduce income poverty?", "q_ne": "सोह्रौं योजनाले आय गरिबीलाई कति प्रतिशतमा झार्ने लक्ष्य राखेको छ?", "opts": ["9.5%", "12.0%", "15.0%", "18.0%"], "ans": 1}, {"id": 48, "unit": "1.3", "q_en": "What is the 16th Plan target for per capita GDP (in USD)?", "q_ne": "सोह्रौं योजनामा प्रतिव्यक्ति आय कति अमेरिकी डलर पुर्‍याउने लक्ष्य छ?", "opts": ["$1,595", "$1,950", "$2,351", "$3,000"], "ans": 2}, {"id": 49, "unit": "1.3", "q_en": "What was the baseline per capita GDP (FY 2079/80) in the 16th Plan?", "q_ne": "सोह्रौं योजनाको आधार वर्ष (२०७९/८०) मा प्रतिव्यक्ति आय कति डलर थियो?", "opts": ["$1,200", "$1,350", "$1,456", "$1,600"], "ans": 2}, {"id": 50, "unit": "1.3", "q_en": "What is the 16th Plan target for Human Development Index (HDI)?", "q_ne": "सोह्रौं योजनामा मानव विकास सूचकांक (HDI) को लक्ष्य कति छ?", "opts": ["0.601", "0.624", "0.650", "0.700"], "ans": 2}, {"id": 51, "unit": "1.3", "q_en": "What is the 16th Plan target for consumer price inflation (CPI)?", "q_ne": "सोह्रौं योजनाले उपभोक्ता मुद्रास्फीति कति प्रतिशतमा राख्ने लक्ष्य लिएको छ?", "opts": ["4.0%", "5.0%", "6.5%", "7.7%"], "ans": 1}, {"id": 52, "unit": "1.3", "q_en": "What is the 16th Plan target for per capita electricity consumption?", "q_ne": "सोह्रौं योजनामा प्रतिव्यक्ति विद्युत् खपत कति पुर्‍याउने लक्ष्य छ?", "opts": ["500 kWh", "600 kWh", "700 kWh", "1,000 kWh"], "ans": 2}, {"id": 53, "unit": "1.3", "q_en": "What is the 16th Plan target for life expectancy at birth?", "q_ne": "सोह्रौं योजनाले नेपालीको औसत आयु कति वर्ष पुर्‍याउने लक्ष्य राखेको छ?", "opts": ["71.3 yrs", "72.0 yrs", "73.0 yrs", "75.0 yrs"], "ans": 2}, {"id": 54, "unit": "1.3", "q_en": "How many five-year plans did Nepal complete prior to the 16th Plan?", "q_ne": "सोह्रौं योजनाभन्दा अघि नेपालमा कति वटा पञ्चवर्षीय योजना सम्पन्न भएका थिए?", "opts": ["8", "9", "10", "11"], "ans": 2}, {"id": 55, "unit": "1.3", "q_en": "How many three-year plans were implemented prior to the 16th Plan?", "q_ne": "सोह्रौं योजनाअघि नेपालमा कति वटा त्रिवर्षीय योजना लागू भएका थिए?", "opts": ["3", "4", "5", "6"], "ans": 2}, {"id": 56, "unit": "1.3", "q_en": "Which three pillars define Nepal's constitutional economic policy?", "q_ne": "नेपालको संविधानमा कुन तीन खम्बे अर्थनीति उल्लेख छ?", "opts": ["Public, Private, Foreign", "Public, Private, Cooperative", "State, NGO, Private", "Federal, Provincial, Local"], "ans": 1}, {"id": 57, "unit": "1.3", "q_en": "Which sector contributes the largest share to Nepal's GDP?", "q_ne": "नेपालको GDP मा कुन क्षेत्रको योगदान सबैभन्दा बढी छ?", "opts": ["Agriculture", "Industry", "Service sector", "Mining"], "ans": 2}, {"id": 58, "unit": "1.3", "q_en": "When is Nepal scheduled to graduate from the UN LDC category?", "q_ne": "नेपाल कहिले अतिकम विकसित राष्ट्र (LDC) बाट स्तरोन्नति हुने कार्यतालिका छ?", "opts": ["May 2025", "November 2026", "January 2028", "December 2030"], "ans": 1}, {"id": 59, "unit": "1.3", "q_en": "Which institution prepares Nepal's periodic development plans?", "q_ne": "नेपालमा आवधिक विकास योजना तर्जुमा गर्ने निकाय कुन हो?", "opts": ["Nepal Rastra Bank", "National Planning Commission", "Ministry of Home Affairs", "Finance Committee"], "ans": 1}, {"id": 60, "unit": "1.3", "q_en": "Who serves as the Chairperson of the National Planning Commission?", "q_ne": "राष्ट्रिय योजना आयोगको अध्यक्ष को हुने व्यवस्था छ?", "opts": ["Finance Minister", "Prime Minister", "President", "Chief Secretary"], "ans": 1}, {"id": 61, "unit": "1.4", "q_en": "How many levels of biodiversity are recognized scientifically?", "q_ne": "जैविक विविधताका कति मुख्य तहहरू हुन्छन्?", "opts": ["2", "3", "4", "5"], "ans": 1}, {"id": 62, "unit": "1.4", "q_en": "How many Ramsar wetland sites are listed in Nepal?", "q_ne": "नेपालमा रामसार सूचीमा सूचीकृत सिमसार क्षेत्र कति वटा छन्?", "opts": ["8", "9", "10", "12"], "ans": 2}, {"id": 63, "unit": "1.4", "q_en": "Which was Nepal's first wetland listed under the Ramsar Convention (1987)?", "q_ne": "नेपालको पहिलो रामसार क्षेत्र कुन हो?", "opts": ["Beeshazari Tal", "Koshi Tappu", "Ghodaghodi Tal", "Rara Lake"], "ans": 1}, {"id": 64, "unit": "1.4", "q_en": "In which district is Beeshazari Tal (a Ramsar site) located?", "q_ne": "बिसहजारी ताल कुन जिल्लामा पर्दछ?", "opts": ["Kailali", "Chitwan", "Kapilvastu", "Sunsari"], "ans": 1}, {"id": 65, "unit": "1.4", "q_en": "How many Sustainable Development Goals (SDGs) exist for 2016–2030?", "q_ne": "सन् २०१६–२०३० का लागि कति वटा दिगो विकास लक्ष्य (SDGs) छन्?", "opts": ["8", "12", "15", "17"], "ans": 3}, {"id": 66, "unit": "1.4", "q_en": "How many specific targets are included under the 17 UN SDGs?", "q_ne": "१७ वटा दिगो विकास लक्ष्यअन्तर्गत कति परिमाणात्मक लक्ष्य (Targets) छन्?", "opts": ["100", "120", "169", "200"], "ans": 2}, {"id": 67, "unit": "1.4", "q_en": "When is World Environment Day celebrated annually?", "q_ne": "विश्व वातावरण दिवस प्रत्येक वर्ष कहिले मनाइन्छ?", "opts": ["April 22", "May 22", "June 5", "September 16"], "ans": 2}, {"id": 68, "unit": "1.4", "q_en": "When is International Day for Biological Diversity observed?", "q_ne": "अन्तर्राष्ट्रिय जैविक विविधता दिवस कहिले मनाइन्छ?", "opts": ["April 22", "May 22", "June 5", "July 11"], "ans": 1}, {"id": 69, "unit": "1.4", "q_en": "When is World Ozone Day observed every year?", "q_ne": "विश्व ओजोन दिवस प्रत्येक वर्ष कहिले मनाइन्छ?", "opts": ["June 5", "August 12", "September 16", "October 24"], "ans": 2}, {"id": 70, "unit": "1.4", "q_en": "In which atmospheric layer is the protective ozone layer found?", "q_ne": "ओजोन तह वायुमण्डलको कुन तहमा अवस्थित छ?", "opts": ["Troposphere", "Stratosphere", "Mesosphere", "Thermosphere"], "ans": 1}, {"id": 71, "unit": "1.4", "q_en": "Which chemical group is primarily responsible for depleting ozone?", "q_ne": "ओजोन तह क्षयीकरणमा मुख्य भूमिका खेल्ने रसायन कुन हो?", "opts": ["CFCs", "Oxygen", "Argon", "Helium"], "ans": 0}, {"id": 72, "unit": "1.4", "q_en": "What temperature limit target does the 2015 Paris Agreement set?", "q_ne": "पेरिस सम्झौता २०१५ ले विश्वव्यापी तापक्रम वृद्धि कतिभन्दा कम राख्ने लक्ष्य लिएको छ?", "opts": ["1.0°C", "Below 2°C (prefer 1.5°C)", "3.0°C", "4.0°C"], "ans": 1}, {"id": 73, "unit": "1.4", "q_en": "By which year does Nepal aim to reach Net-Zero GHG emissions?", "q_ne": "नेपालले कुन वर्षसम्म खुद शून्य (Net-Zero) उत्सर्जनको लक्ष्य लिएको छ?", "opts": ["2030", "2040", "2045", "2060"], "ans": 2}, {"id": 74, "unit": "1.4", "q_en": "What is Nepal's total population according to Census 2078 BS?", "q_ne": "जनगणना २०७८ अनुसार नेपालको कुल जनसंख्या कति छ?", "opts": ["26,494,504", "29,164,578", "29,850,000", "30,500,120"], "ans": 1}, {"id": 75, "unit": "1.4", "q_en": "What is Nepal's annual population growth rate in Census 2078 BS?", "q_ne": "जनगणना २०७८ अनुसार नेपालको वार्षिक जनसंख्या वृद्धिदर कति छ?", "opts": ["0.92%", "1.35%", "1.65%", "2.25%"], "ans": 0}, {"id": 76, "unit": "1.4", "q_en": "What is the population density of Nepal (Census 2078 BS)?", "q_ne": "जनगणना २०७८ अनुसार नेपालको जनघनत्व कति जना/वर्ग कि.मि. छ?", "opts": ["150", "180", "198", "220"], "ans": 2}, {"id": 77, "unit": "1.4", "q_en": "What is Nepal's overall literacy rate (Census 2078 BS)?", "q_ne": "जनगणना २०७८ अनुसार नेपालको कुल साक्षरता दर कति छ?", "opts": ["65.9%", "71.2%", "76.2%", "81.1%"], "ans": 2}, {"id": 78, "unit": "1.4", "q_en": "What percentage of Nepal's population is female (Census 2078 BS)?", "q_ne": "जनगणना २०७८ अनुसार नेपालमा महिलाको जनसंख्या कति प्रतिशत छ?", "opts": ["48.87%", "50.00%", "51.13%", "52.50%"], "ans": 2}, {"id": 79, "unit": "1.4", "q_en": "What is the sex ratio (males per 100 females) in Census 2078 BS?", "q_ne": "जनगणना २०७८ अनुसार नेपालको लैङ्गिक अनुपात कति छ?", "opts": ["94.16", "95.59", "98.20", "101.5"], "ans": 1}, {"id": 80, "unit": "1.4", "q_en": "When is World Population Day observed every year?", "q_ne": "विश्व जनसंख्या दिवस प्रत्येक वर्ष कहिले मनाइन्छ?", "opts": ["June 5", "July 11", "August 12", "September 8"], "ans": 1}, {"id": 81, "unit": "1.5", "q_en": "Who invented the World Wide Web (WWW) in 1989?", "q_ne": "सन् १९८९ मा वर्ल्ड वाइड वेब (WWW) को आविष्कार कसले गरे?", "opts": ["Bill Gates", "Tim Berners-Lee", "Charles Babbage", "Alan Turing"], "ans": 1}, {"id": 82, "unit": "1.5", "q_en": "Who is widely regarded as the 'Father of the Computer'?", "q_ne": "कम्प्युटरका पिता भनेर कसलाई चिनिन्छ?", "opts": ["Alan Turing", "Charles Babbage", "John von Neumann", "Ada Lovelace"], "ans": 1}, {"id": 83, "unit": "1.5", "q_en": "Which was the first computer brought to Nepal (2028 BS)?", "q_ne": "वि.सं. २०२८ मा नेपालमा ल्याइएको पहिलो कम्प्युटर कुन हो?", "opts": ["IBM 1401", "ICL 2950/10", "IBM 360", "ENIAC"], "ans": 0}, {"id": 84, "unit": "1.5", "q_en": "What is the name of Nepal's first satellite (April 2019)?", "q_ne": "नेपालको पहिलो भू-उपग्रहको नाम के हो?", "opts": ["Everest-1", "NepaliSat-1", "Danphe-1", "Lumbini-1"], "ans": 1}, {"id": 85, "unit": "1.5", "q_en": "Who discovered the antibiotic Penicillin (1928)?", "q_ne": "पेनिसिलिन एन्टिबायोटिकको खोज कसले गरेका थिए?", "opts": ["Alexander Fleming", "Louis Pasteur", "Robert Koch", "Edward Jenner"], "ans": 0}, {"id": 86, "unit": "1.5", "q_en": "Who developed the first vaccine for Smallpox?", "q_ne": "बिफर रोगको खोप कसले विकास गरेका थिए?", "opts": ["Jonas Salk", "Edward Jenner", "Marie Curie", "Gregor Mendel"], "ans": 1}, {"id": 87, "unit": "1.5", "q_en": "Who developed the first effective Polio vaccine?", "q_ne": "पोलियो खोपको विकास कसले गरेका थिए?", "opts": ["Jonas Salk", "Edward Jenner", "Robert Koch", "Louis Pasteur"], "ans": 0}, {"id": 88, "unit": "1.5", "q_en": "Who discovered the double-helix structure of DNA (1953)?", "q_ne": "सन् १९५३ मा DNA को डबल-हेलिक्स संरचना कसले पत्ता लगाए?", "opts": ["Darwin & Mendel", "Watson & Crick", "Einstein & Bohr", "Faraday & Edison"], "ans": 1}, {"id": 89, "unit": "1.5", "q_en": "What is CRISPR technology primarily used for?", "q_ne": "CRISPR प्रविधि मुख्यतया केका लागि प्रयोग गरिन्छ?", "opts": ["Weather forecasting", "Gene editing", "Cloud computing", "Solar storage"], "ans": 1}, {"id": 90, "unit": "1.5", "q_en": "Which was the world's first artificial satellite (1957)?", "q_ne": "विश्वको पहिलो कृत्रिम भू-उपग्रह कुन हो?", "opts": ["Explorer-1", "Sputnik-1", "Apollo-11", "Voyager-1"], "ans": 1}, {"id": 91, "unit": "1.5", "q_en": "Who was the first human in space (1961)?", "q_ne": "अन्तरिक्षमा पुग्ने प्रथम मानव को हुन्?", "opts": ["Neil Armstrong", "Yuri Gagarin", "Buzz Aldrin", "John Glenn"], "ans": 1}, {"id": 92, "unit": "1.5", "q_en": "Who was the first human to walk on the Moon (1969)?", "q_ne": "चन्द्रमामा पाइला टेक्ने प्रथम मानव को हुन्?", "opts": ["Yuri Gagarin", "Neil Armstrong", "Michael Collins", "Alan Shepard"], "ans": 1}, {"id": 93, "unit": "1.5", "q_en": "Who discovered electromagnetic induction / dynamo?", "q_ne": "विद्युत चुम्बकीय प्रेरण/डाइनामोको सिद्धान्त कसले पत्ता लगाए?", "opts": ["Michael Faraday", "Thomas Edison", "Isaac Newton", "Galileo"], "ans": 0}, {"id": 94, "unit": "1.5", "q_en": "Who is credited with inventing the practical incandescent light bulb?", "q_ne": "विद्युत् बल्बको व्यावहारिक आविष्कार कसले गरेका थिए?", "opts": ["Thomas Edison", "Alexander Bell", "Wright Brothers", "James Watt"], "ans": 0}, {"id": 95, "unit": "1.5", "q_en": "Who invented the telephone?", "q_ne": "टेलिफोनको आविष्कार कसले गरेका थिए?", "opts": ["Guglielmo Marconi", "Alexander Graham Bell", "Samuel Morse", "Nikola Tesla"], "ans": 1}, {"id": 96, "unit": "1.5", "q_en": "Which telescope succeeded Hubble for deep-space infrared observation (2021)?", "q_ne": "सन् २०२१ मा प्रक्षेपण गरिएको शक्तिशाली अन्तरिक्ष टेलिस्कोप कुन हो?", "opts": ["Kepler", "James Webb", "Spitzer", "Chandra"], "ans": 1}, {"id": 97, "unit": "1.5", "q_en": "What does IoT stand for in modern technology?", "q_ne": "प्रविधिमा IoT को पूर्ण रूप के हो?", "opts": ["Internet of Tools", "Internet of Things", "Input Output Transfer", "Internal Online Tech"], "ans": 1}, {"id": 98, "unit": "1.5", "q_en": "What does 5G primarily improve over 4G networks?", "q_ne": "4G को तुलनामा 5G प्रविधिले मुख्यतया के सुधार गर्छ?", "opts": ["Higher speed & lower latency", "Analog signals only", "Larger SIM cards", "Manual routing"], "ans": 0}, {"id": 99, "unit": "1.5", "q_en": "Which Nepali mobile app integrates government citizen services?", "q_ne": "नेपालमा सरकारी सेवाहरू एकीकृत गरिएको मोबाइल एप कुन हो?", "opts": ["Hamro Sewa", "Nagarik App", "Nepal ID", "E-Sahakari"], "ans": 1}, {"id": 100, "unit": "1.5", "q_en": "What is 'AI' in computing?", "q_ne": "कम्प्युटिङमा 'AI' भन्नाले के बुझिन्छ?", "opts": ["Automated Input", "Artificial Intelligence", "Active Internet", "Applied Index"], "ans": 1}, {"id": 101, "unit": "1.6", "q_en": "Deficiency of Vitamin A causes which condition?", "q_ne": "भिटामिन 'ए' को कमीले कुन रोग लाग्दछ?", "opts": ["Scurvy", "Rickets", "Night Blindness", "Beriberi"], "ans": 2}, {"id": 102, "unit": "1.6", "q_en": "Deficiency of Vitamin B1 (Thiamine) causes:", "q_ne": "भिटामिन 'बी१' को कमीले कुन रोग लाग्दछ?", "opts": ["Beriberi", "Scurvy", "Rickets", "Goiter"], "ans": 0}, {"id": 103, "unit": "1.6", "q_en": "Deficiency of Vitamin C causes:", "q_ne": "भिटामिन 'सी' को कमीले कुन रोग लाग्दछ?", "opts": ["Night Blindness", "Scurvy", "Anemia", "Rickets"], "ans": 1}, {"id": 104, "unit": "1.6", "q_en": "Deficiency of Vitamin D in children causes:", "q_ne": "बालबालिकामा भिटामिन 'डी' को कमीले कुन रोग लाग्दछ?", "opts": ["Rickets", "Scurvy", "Beriberi", "Goiter"], "ans": 0}, {"id": 105, "unit": "1.6", "q_en": "Which vitamin is essential for proper blood clotting?", "q_ne": "रगत जम्नका लागि कुन भिटामिन आवश्यक हुन्छ?", "opts": ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], "ans": 3}, {"id": 106, "unit": "1.6", "q_en": "Lack of which mineral causes Goiter (गलगाँड)?", "q_ne": "कुन खनिजको कमीले गलगाँड रोग लाग्दछ?", "opts": ["Calcium", "Iron", "Iodine", "Zinc"], "ans": 2}, {"id": 107, "unit": "1.6", "q_en": "Lack of which mineral is the main cause of nutritional Anemia?", "q_ne": "कुन खनिजको कमीले रक्तअल्पता (Anemia) हुन्छ?", "opts": ["Iodine", "Iron", "Sodium", "Phosphorus"], "ans": 1}, {"id": 108, "unit": "1.6", "q_en": "Which mosquito transmits Malaria?", "q_ne": "औलो (मलेरिया) रोग कुन लामखुट्टेबाट सर्दछ?", "opts": ["Female Anopheles", "Aedes aegypti", "Culex", "Male Anopheles"], "ans": 0}, {"id": 109, "unit": "1.6", "q_en": "Which mosquito transmits Dengue fever?", "q_ne": "डेंगु रोग कुन लामखुट्टेको टोकाइबाट सर्दछ?", "opts": ["Female Anopheles", "Aedes aegypti", "Sandfly", "Tsetse fly"], "ans": 1}, {"id": 110, "unit": "1.6", "q_en": "Which insect vector spreads Kala-azar (Visceral Leishmaniasis)?", "q_ne": "कालाजार रोग कुन कीराबाट सर्दछ?", "opts": ["Anopheles", "Sandfly (भुसुना)", "Housefly", "Tick"], "ans": 1}, {"id": 111, "unit": "1.6", "q_en": "Which of the following is a bacterial disease?", "q_ne": "तलका मध्ये ब्याक्टेरियाबाट लाग्ने रोग कुन हो?", "opts": ["HIV/AIDS", "Measles", "Tuberculosis (TB)", "Dengue"], "ans": 2}, {"id": 112, "unit": "1.6", "q_en": "Which of the following is a viral disease?", "q_ne": "तलका मध्ये भाइरसबाट लाग्ने रोग कुन हो?", "opts": ["Cholera", "Typhoid", "Rabies", "Malaria"], "ans": 2}, {"id": 113, "unit": "1.6", "q_en": "Which of the following is a non-communicable disease (NCD)?", "q_ne": "तलका मध्ये नसर्ने रोग कुन हो?", "opts": ["Tuberculosis", "Cholera", "Hypertension", "Measles"], "ans": 2}, {"id": 114, "unit": "1.6", "q_en": "When is World Health Day celebrated every year?", "q_ne": "विश्व स्वास्थ्य दिवस कहिले मनाइन्छ?", "opts": ["March 22", "April 7", "May 31", "December 1"], "ans": 1}, {"id": 115, "unit": "1.6", "q_en": "Which nutrient is primarily responsible for body building and tissue repair?", "q_ne": "शरीरको वृद्धि र तन्तु मर्मतका लागि कुन पोषक तत्व मुख्य मानिन्छ?", "opts": ["Carbohydrate", "Protein", "Water", "Fiber"], "ans": 1}, {"id": 116, "unit": "1.6", "q_en": "Which nutrient is the body's main quick source of energy?", "q_ne": "शरीरलाई तत्काल ऊर्जा दिने मुख्य पोषक तत्व कुन हो?", "opts": ["Carbohydrate", "Vitamin C", "Iron", "Calcium"], "ans": 0}, {"id": 117, "unit": "1.6", "q_en": "What does the 'Golden 1,000 Days' in public health refer to?", "q_ne": "जनस्वास्थ्यमा 'सुनौला १,००० दिन' ले कुन अवधिलाई बुझाउँछ?", "opts": ["Age 5 to 8 years", "Pregnancy to child's 2nd birthday", "Teenage years", "First 1,000 days of school"], "ans": 1}, {"id": 118, "unit": "1.6", "q_en": "Which Article of Nepal's Constitution guarantees the Right to Health?", "q_ne": "संविधानको कुन धारामा स्वास्थ्य सम्बन्धी मौलिक हक छ?", "opts": ["Article 30", "Article 35", "Article 36", "Article 39"], "ans": 1}, {"id": 119, "unit": "1.6", "q_en": "Which Article of Nepal's Constitution guarantees the Right to Food?", "q_ne": "संविधानको कुन धारामा खाद्य सम्बन्धी हकको व्यवस्था छ?", "opts": ["Article 34", "Article 35", "Article 36", "Article 37"], "ans": 2}, {"id": 120, "unit": "1.6", "q_en": "Which vitamin can the human skin synthesize with sunlight exposure?", "q_ne": "सूर्यको प्रकाशबाट मानव छालाले कुन भिटामिन बनाउन सक्छ?", "opts": ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"], "ans": 3}, {"id": 121, "unit": "1.7", "q_en": "When was the Constitution of Nepal (2072) promulgated?", "q_ne": "नेपालको संविधान २०७२ कहिले जारी भएको हो?", "opts": ["2072 Baisakh 12", "2072 Ashoj 3", "2072 Magh 16", "2072 Falgun 7"], "ans": 1}, {"id": 122, "unit": "1.7", "q_en": "The Constitution of Nepal (2072) is Nepal's ______ constitution.", "q_ne": "नेपालको संविधान २०७२ नेपालको कति औं संविधान हो?", "opts": ["5th", "6th", "7th", "8th"], "ans": 2}, {"id": 123, "unit": "1.7", "q_en": "How many Parts, Articles, and Schedules are in the Constitution of Nepal?", "q_ne": "नेपालको संविधानमा कति भाग, धारा र अनुसूची छन्?", "opts": ["35 Parts, 308 Articles, 9 Schedules", "33 Parts, 305 Articles, 8 Schedules", "35 Parts, 310 Articles, 9 Schedules", "30 Parts, 308 Articles, 7 Schedules"], "ans": 0}, {"id": 124, "unit": "1.7", "q_en": "Which Article declares the Constitution as the fundamental law of Nepal?", "q_ne": "संविधान नेपालको मूल कानुन हो भनी कुन धारामा उल्लेख छ?", "opts": ["Article 1", "Article 2", "Article 3", "Article 4"], "ans": 0}, {"id": 125, "unit": "1.7", "q_en": "In whom is Nepal's sovereignty vested (Article 2)?", "q_ne": "नेपालको सार्वभौमसत्ता कसमा निहित छ (धारा २)?", "opts": ["Parliament", "President", "Nepali people", "Cabinet"], "ans": 2}, {"id": 126, "unit": "1.7", "q_en": "Which Article specifies Nepali in Devanagari script as official language?", "q_ne": "देवनागरी लिपिमा लेखिने नेपाली भाषा सरकारी कामकाजको भाषा हुने व्यवस्था कुन धारामा छ?", "opts": ["Article 5", "Article 6", "Article 7", "Article 8"], "ans": 2}, {"id": 127, "unit": "1.7", "q_en": "What is the national animal of Nepal (Article 9)?", "q_ne": "नेपालको राष्ट्रिय जनावर कुन हो?", "opts": ["Snow Leopard", "Cow", "Tiger", "Yak"], "ans": 1}, {"id": 128, "unit": "1.7", "q_en": "Which Part of the Constitution covers Citizenship?", "q_ne": "संविधानको कुन भागमा नागरिकता सम्बन्धी व्यवस्था छ?", "opts": ["Part 1", "Part 2", "Part 3", "Part 4"], "ans": 1}, {"id": 129, "unit": "1.7", "q_en": "Which Article provides for Non-Resident Nepali (NRN) citizenship?", "q_ne": "गैरआवासीय नेपाली नागरिकता सम्बन्धी व्यवस्था कुन धारामा छ?", "opts": ["Article 11", "Article 12", "Article 13", "Article 14"], "ans": 3}, {"id": 130, "unit": "1.7", "q_en": "How many Fundamental Rights are listed in Part 3?", "q_ne": "संविधानको भाग ३ मा कति वटा मौलिक हक छन्?", "opts": ["21", "27", "31", "35"], "ans": 2}, {"id": 131, "unit": "1.7", "q_en": "Which Article guarantees Right to Equality?", "q_ne": "समानताको हक संविधानको कुन धारामा छ?", "opts": ["Article 16", "Article 17", "Article 18", "Article 19"], "ans": 2}, {"id": 132, "unit": "1.7", "q_en": "Which Article guarantees Right to Information?", "q_ne": "सूचनाको हक संविधानको कुन धारामा उल्लेख छ?", "opts": ["Article 25", "Article 26", "Article 27", "Article 28"], "ans": 2}, {"id": 133, "unit": "1.7", "q_en": "Which Article guarantees Right to Privacy?", "q_ne": "गोपनीयताको हक संविधानको कुन धारामा छ?", "opts": ["Article 26", "Article 27", "Article 28", "Article 29"], "ans": 2}, {"id": 134, "unit": "1.7", "q_en": "Which Article guarantees Right to Clean Environment?", "q_ne": "स्वच्छ वातावरणको हक कुन धारामा छ?", "opts": ["Article 29", "Article 30", "Article 31", "Article 32"], "ans": 1}, {"id": 135, "unit": "1.7", "q_en": "Which Article lists the Duties of Citizens?", "q_ne": "नागरिकका कर्तव्यहरू कुन धारामा उल्लेख छन्?", "opts": ["Article 46", "Article 47", "Article 48", "Article 49"], "ans": 2}, {"id": 136, "unit": "1.7", "q_en": "Which Part covers Directive Principles, Policies & Obligations of the State?", "q_ne": "राज्यका निर्देशक सिद्धान्त, नीति तथा दायित्व कुन भागमा छ?", "opts": ["Part 2", "Part 3", "Part 4", "Part 5"], "ans": 2}, {"id": 137, "unit": "1.7", "q_en": "What is contained in Schedule 1 of the Constitution?", "q_ne": "संविधानको अनुसूची १ मा के व्यवस्था छ?", "opts": ["National Flag", "National Anthem", "Coat of Arms", "Provinces & Districts"], "ans": 0}, {"id": 138, "unit": "1.7", "q_en": "What is contained in Schedule 3 of the Constitution?", "q_ne": "संविधानको अनुसूची ३ मा के व्यवस्था छ?", "opts": ["National Flag", "National Anthem", "Coat of Arms", "Federal Powers"], "ans": 2}, {"id": 139, "unit": "1.7", "q_en": "Which Schedule lists the exclusive powers of Local Levels (22 items)?", "q_ne": "स्थानीय तहको एकल अधिकारको सूची कुन अनुसूचीमा छ?", "opts": ["Schedule 5", "Schedule 6", "Schedule 8", "Schedule 9"], "ans": 2}, {"id": 140, "unit": "1.7", "q_en": "Which Schedule lists concurrent powers of Federation, Province & Local Level?", "q_ne": "संघ, प्रदेश र स्थानीय तहको साझा अधिकारको सूची कुन अनुसूचीमा छ?", "opts": ["Schedule 6", "Schedule 7", "Schedule 8", "Schedule 9"], "ans": 3}, {"id": 141, "unit": "1.8", "q_en": "When was the United Nations officially founded?", "q_ne": "संयुक्त राष्ट्रसंघको आधिकारिक स्थापना कहिले भएको हो?", "opts": ["24 October 1945", "10 December 1948", "14 December 1955", "26 June 1945"], "ans": 0}, {"id": 142, "unit": "1.8", "q_en": "How many founding member states signed the UN Charter?", "q_ne": "संयुक्त राष्ट्रसंघको बडापत्रमा कति संस्थापक राष्ट्रले हस्ताक्षर गरेका थिए?", "opts": ["45", "50", "51", "55"], "ans": 2}, {"id": 143, "unit": "1.8", "q_en": "Where is the headquarters of the United Nations?", "q_ne": "संयुक्त राष्ट्रसंघको मुख्यालय कहाँ रहेको छ?", "opts": ["Geneva", "New York", "Vienna", "Paris"], "ans": 1}, {"id": 144, "unit": "1.8", "q_en": "How many total member states does the UN currently have?", "q_ne": "संयुक्त राष्ट्रसंघका हाल कुल सदस्य राष्ट्र कति छन्?", "opts": ["189", "191", "193", "195"], "ans": 2}, {"id": 145, "unit": "1.8", "q_en": "Which country was the 193rd (most recent) to join the UN (2011)?", "q_ne": "सन् २०११ मा संयुक्त राष्ट्रसंघको १९३ औं सदस्य बनेको राष्ट्र कुन हो?", "opts": ["Montenegro", "South Sudan", "Timor-Leste", "Kosovo"], "ans": 1}, {"id": 146, "unit": "1.8", "q_en": "When did Nepal become a member of the United Nations?", "q_ne": "नेपाल संयुक्त राष्ट्रसंघको सदस्य कहिले बन्यो?", "opts": ["14 Dec 1950", "14 Dec 1955", "24 Oct 1956", "10 Jan 1960"], "ans": 1}, {"id": 147, "unit": "1.8", "q_en": "How many principal organs does the United Nations have?", "q_ne": "संयुक्त राष्ट्रसंघका कति मुख्य अङ्गहरू छन्?", "opts": ["4", "5", "6", "7"], "ans": 2}, {"id": 148, "unit": "1.8", "q_en": "How many total members sit on the UN Security Council?", "q_ne": "संयुक्त राष्ट्रसंघीय सुरक्षा परिषद्मा कुल कति सदस्य हुन्छन्?", "opts": ["10", "12", "15", "20"], "ans": 2}, {"id": 149, "unit": "1.8", "q_en": "How many permanent veto-holding members are in the Security Council?", "q_ne": "सुरक्षा परिषद्मा स्थायी (भिटो प्राप्त) सदस्य कति छन्?", "opts": ["3", "5", "7", "10"], "ans": 1}, {"id": 150, "unit": "1.8", "q_en": "Where is the International Court of Justice (ICJ) headquartered?", "q_ne": "अन्तर्राष्ट्रिय न्यायालय (ICJ) को मुख्यालय कहाँ छ?", "opts": ["Geneva", "New York", "The Hague", "Paris"], "ans": 2}, {"id": 151, "unit": "1.8", "q_en": "How many official languages does the United Nations use?", "q_ne": "संयुक्त राष्ट्रसंघका कति आधिकारिक भाषाहरू छन्?", "opts": ["4", "5", "6", "8"], "ans": 2}, {"id": 152, "unit": "1.8", "q_en": "Where is the World Health Organization (WHO) headquartered?", "q_ne": "विश्व स्वास्थ्य संगठन (WHO) को मुख्यालय कहाँ छ?", "opts": ["Rome", "Paris", "Geneva", "London"], "ans": 2}, {"id": 153, "unit": "1.8", "q_en": "Where is the International Labour Organization (ILO) headquartered?", "q_ne": "अन्तर्राष्ट्रिय श्रम संगठन (ILO) को मुख्यालय कहाँ छ?", "opts": ["Geneva", "Paris", "Rome", "Vienna"], "ans": 0}, {"id": 154, "unit": "1.8", "q_en": "Where is UNESCO headquartered?", "q_ne": "युनेस्को (UNESCO) को मुख्यालय कहाँ रहेको छ?", "opts": ["Geneva", "Paris", "Rome", "Montreal"], "ans": 1}, {"id": 155, "unit": "1.8", "q_en": "Where is the Food and Agriculture Organization (FAO) headquartered?", "q_ne": "खाद्य तथा कृषि संगठन (FAO) को मुख्यालय कहाँ छ?", "opts": ["Geneva", "Rome", "Paris", "Washington D.C."], "ans": 1}, {"id": 156, "unit": "1.8", "q_en": "Where are the IMF and World Bank headquartered?", "q_ne": "IMF र विश्व बैंकको मुख्यालय कहाँ रहेको छ?", "opts": ["New York", "Geneva", "Washington D.C.", "London"], "ans": 2}, {"id": 157, "unit": "1.8", "q_en": "Where is the International Civil Aviation Organization (ICAO) headquartered?", "q_ne": "ICAO को मुख्यालय कहाँ रहेको छ?", "opts": ["Montreal", "Geneva", "Paris", "Bern"], "ans": 0}, {"id": 158, "unit": "1.8", "q_en": "Where is the Universal Postal Union (UPU) headquartered?", "q_ne": "विश्व हुलाक संघ (UPU) को मुख्यालय कहाँ छ?", "opts": ["Geneva", "Bern", "Vienna", "Paris"], "ans": 1}, {"id": 159, "unit": "1.8", "q_en": "Which UN Secretary-General finishes his second term on 31 Dec 2026?", "q_ne": "सन् २०२६ डिसेम्बर ३१ मा दोस्रो कार्यकाल सकिने राष्ट्रसंघका महासचिव को हुन्?", "opts": ["Ban Ki-moon", "António Guterres", "Kofi Annan", "Boutros-Ghali"], "ans": 1}, {"id": 160, "unit": "1.8", "q_en": "Who was appointed UN Caretaker Secretary-General starting 1 Jan 2027?", "q_ne": "सन् २०२७ जनवरी १ देखि लागू हुने गरी कार्यवाहक महासचिव को नियुक्त भइन्?", "opts": ["Rebeca Grynspan", "Catherine Pollard", "Lana Nusseibeh", "Carolyn Rodrigues"], "ans": 1}, {"id": 161, "unit": "1.9", "q_en": "When was SAARC founded in Dhaka?", "q_ne": "सार्क (SAARC) को स्थापना ढाकामा कहिले भएको हो?", "opts": ["8 Dec 1983", "8 Dec 1985", "16 Jan 1987", "6 June 1997"], "ans": 1}, {"id": 162, "unit": "1.9", "q_en": "Where is the SAARC Secretariat located?", "q_ne": "सार्क सचिवालय कहाँ रहेको छ?", "opts": ["Dhaka", "Kathmandu", "New Delhi", "Colombo"], "ans": 1}, {"id": 163, "unit": "1.9", "q_en": "When was the SAARC Secretariat inaugurated in Kathmandu?", "q_ne": "काठमाडौंमा सार्क सचिवालयको उद्घाटन कहिले भएको थियो?", "opts": ["8 Dec 1985", "16 Jan 1987", "10 May 1990", "2 Jan 1993"], "ans": 1}, {"id": 164, "unit": "1.9", "q_en": "How many member states are in SAARC?", "q_ne": "सार्कमा कति सदस्य राष्ट्र छन्?", "opts": ["6", "7", "8", "9"], "ans": 2}, {"id": 165, "unit": "1.9", "q_en": "Which country became the 8th member of SAARC in 2007?", "q_ne": "सन् २००७ मा सार्कको आठौं सदस्य कुन राष्ट्र बन्यो?", "opts": ["Bhutan", "Maldives", "Afghanistan", "Myanmar"], "ans": 2}, {"id": 166, "unit": "1.9", "q_en": "Who was the very first Secretary-General of SAARC?", "q_ne": "सार्कका प्रथम महासचिव को थिए?", "opts": ["Abul Ahsan", "Kant Kishore Bhargava", "Yadav Kant Silwal", "Ibrahim Zaki"], "ans": 0}, {"id": 167, "unit": "1.9", "q_en": "Who was the first Secretary-General of SAARC from Nepal?", "q_ne": "नेपालबाट सार्कको महासचिव हुने प्रथम व्यक्ति को हुन्?", "opts": ["Arjun Bahadur Thapa", "Yadav Kant Silwal", "Gyan Chandra Acharya", "Bhesh Bahadur Thapa"], "ans": 1}, {"id": 168, "unit": "1.9", "q_en": "Who is the 15th Secretary-General of SAARC?", "q_ne": "सार्कका १५ औं महासचिव को हुन्?", "opts": ["Esala Weerakoon", "Md. Golam Sarwar", "Amjad Hussain Sial", "Arjun Bahadur Thapa"], "ans": 1}, {"id": 169, "unit": "1.9", "q_en": "Where was the 18th (last held) SAARC Summit hosted in 2014?", "q_ne": "सन् २०१४ मा १८ औं सार्क शिखर सम्मेलन कहाँ आयोजना भयो?", "opts": ["Islamabad", "Kathmandu", "Thimphu", "Male"], "ans": 1}, {"id": 170, "unit": "1.9", "q_en": "When was BIMSTEC established?", "q_ne": "बिमस्टेक (BIMSTEC) को स्थापना कहिले भएको हो?", "opts": ["8 Aug 1967", "8 Dec 1985", "6 June 1997", "1 Nov 1993"], "ans": 2}, {"id": 171, "unit": "1.9", "q_en": "How many member states belong to BIMSTEC?", "q_ne": "बिमस्टेकमा कति सदस्य राष्ट्र छन्?", "opts": ["5", "6", "7", "8"], "ans": 2}, {"id": 172, "unit": "1.9", "q_en": "In which year did Nepal join BIMSTEC?", "q_ne": "नेपालले बिमस्टेकको सदस्यता कहिले प्राप्त गरेको हो?", "opts": ["1997", "2000", "2004", "2007"], "ans": 2}, {"id": 173, "unit": "1.9", "q_en": "Where is the permanent Secretariat of BIMSTEC located?", "q_ne": "बिमस्टेकको स्थायी सचिवालय कहाँ रहेको छ?", "opts": ["Bangkok", "Dhaka", "Kathmandu", "Colombo"], "ans": 1}, {"id": 174, "unit": "1.9", "q_en": "Who served as Secretary-General of BIMSTEC in 2026?", "q_ne": "सन् २०२६ मा बिमस्टेकका महासचिव को रहेका थिए?", "opts": ["Indra Mani Pandey", "Tenzin Lekphell", "Md. Golam Sarwar", "Kao Kim Hourn"], "ans": 0}, {"id": 175, "unit": "1.9", "q_en": "When was ASEAN founded via the Bangkok Declaration?", "q_ne": "आसियान (ASEAN) को स्थापना कहिले भएको हो?", "opts": ["8 Aug 1967", "1 Nov 1993", "8 Dec 1985", "6 June 1997"], "ans": 0}, {"id": 176, "unit": "1.9", "q_en": "Where is the headquarters of ASEAN located?", "q_ne": "आसियानको मुख्यालय कहाँ रहेको छ?", "opts": ["Jakarta, Indonesia", "Singapore", "Manila", "Bangkok"], "ans": 0}, {"id": 177, "unit": "1.9", "q_en": "Who is the Secretary-General of ASEAN in 2026?", "q_ne": "सन् २०२६ मा आसियानका महासचिव को हुन्?", "opts": ["Dr. Kao Kim Hourn", "Lim Jock Hoi", "Le Luong Minh", "Surin Pitsuwan"], "ans": 0}, {"id": 178, "unit": "1.9", "q_en": "When did the European Union formally come into force (Maastricht Treaty)?", "q_ne": "युरोपियन संघ (EU) औपचारिक रूपमा कहिले स्थापना भयो?", "opts": ["1 Jan 1958", "1 Nov 1993", "1 Jan 1999", "1 Jan 2002"], "ans": 1}, {"id": 179, "unit": "1.9", "q_en": "How many member states are currently in the European Union?", "q_ne": "युरोपियन संघमा हाल कति सदस्य राष्ट्र रहेका छन्?", "opts": ["25", "27", "28", "30"], "ans": 1}, {"id": 180, "unit": "1.9", "q_en": "Where is the main headquarters of the European Union?", "q_ne": "युरोपियन संघको मुख्य मुख्यालय कहाँ छ?", "opts": ["Paris", "Berlin", "Brussels", "Geneva"], "ans": 2}, {"id": 181, "unit": "1.10", "q_en": "Who assumed office as Prime Minister of Nepal on 27 March 2026?", "q_ne": "सन् २०२६ मार्च २७ मा नेपालको प्रधानमन्त्री को नियुक्त भए?", "opts": ["Sushila Karki", "Balendra Shah (Balen)", "K.P. Sharma Oli", "Sher Bahadur Deuba"], "ans": 1}, {"id": 182, "unit": "1.10", "q_en": "Which party secured a near two-thirds majority in Nepal's March 2026 election?", "q_ne": "सन् २०२६ मार्चको प्रतिनिधि सभा निर्वाचनमा कुन पार्टीले झण्डै दुई-तिहाइ बहुमत प्राप्त गर्‍यो?", "opts": ["Nepali Congress", "CPN-UML", "Rastriya Swatantra Party (RSP)", "RPP"], "ans": 2}, {"id": 183, "unit": "1.10", "q_en": "From which constituency was PM Balendra Shah elected in March 2026?", "q_ne": "सन् २०२६ को निर्वाचनमा प्रधानमन्त्री वालेन्द्र शाह कुन क्षेत्रबाट निर्वाचित भए?", "opts": ["Kathmandu-1", "Chitwan-2", "Jhapa-5", "Rupandehi-2"], "ans": 2}, {"id": 184, "unit": "1.10", "q_en": "Who served as interim Prime Minister immediately before Balendra Shah?", "q_ne": "वालेन्द्र शाहभन्दा ठीक अघि नेपालको अन्तरिम प्रधानमन्त्री को थिइन्?", "opts": ["Bidya Devi Bhandari", "Sushila Karki", "Onsari Gharti", "K.P. Sharma Oli"], "ans": 1}, {"id": 185, "unit": "1.10", "q_en": "Which city did Balendra Shah serve as Mayor of from 2022 to 2026?", "q_ne": "वालेन्द्र शाह सन् २०२२–२०२६ सम्म कुन महानगरपालिकाका मेयर थिए?", "opts": ["Bharatpur", "Pokhara", "Kathmandu", "Lalitpur"], "ans": 2}, {"id": 186, "unit": "1.10", "q_en": "Who is the incumbent President of Nepal?", "q_ne": "नेपालका वर्तमान राष्ट्रपति को हुन्?", "opts": ["Bidya Devi Bhandari", "Ram Chandra Paudel", "Ram Sahaya Yadav", "Subas Nembang"], "ans": 1}, {"id": 187, "unit": "1.10", "q_en": "Who is the incumbent Vice President of Nepal?", "q_ne": "नेपालका वर्तमान उपराष्ट्रपति को हुन्?", "opts": ["Nanda Bahadur Pun", "Ram Sahaya Yadav", "Parmananda Jha", "Devraj Ghimire"], "ans": 1}, {"id": 188, "unit": "1.10", "q_en": "Which country won the 2026 FIFA World Cup?", "q_ne": "सन् २०२६ को फिफा विश्वकपको उपाधि कुन देशले जित्यो?", "opts": ["Argentina", "Spain", "France", "England"], "ans": 1}, {"id": 189, "unit": "1.10", "q_en": "Which country finished as runner-up in the 2026 FIFA World Cup?", "q_ne": "सन् २०२६ को फिफा विश्वकपमा उपविजेता कुन देश बन्यो?", "opts": ["Spain", "Argentina", "England", "France"], "ans": 1}, {"id": 190, "unit": "1.10", "q_en": "Which country won third place in the 2026 FIFA World Cup?", "q_ne": "सन् २०२६ को फिफा विश्वकपमा तेस्रो स्थान कुन देशले हासिल गर्‍यो?", "opts": ["France", "England", "Brazil", "Germany"], "ans": 1}, {"id": 191, "unit": "1.10", "q_en": "Which three countries jointly hosted the 2026 FIFA World Cup?", "q_ne": "सन् २०२६ को फिफा विश्वकप कुन तीन देशले संयुक्त रूपमा आयोजना गरे?", "opts": ["USA, UK, Canada", "Canada, Mexico, USA", "Spain, Portugal, Morocco", "Brazil, Argentina, Chile"], "ans": 1}, {"id": 192, "unit": "1.10", "q_en": "How many teams participated in the 2026 FIFA World Cup?", "q_ne": "सन् २०२६ को फिफा विश्वकपमा जम्मा कति वटा टोली सहभागी थिए?", "opts": ["32", "40", "48", "64"], "ans": 2}, {"id": 193, "unit": "1.10", "q_en": "How many host cities staged matches in the 2026 FIFA World Cup?", "q_ne": "सन् २०२६ को फिफा विश्वकप कति वटा शहरमा आयोजना भयो?", "opts": ["12", "14", "16", "20"], "ans": 2}, {"id": 194, "unit": "1.10", "q_en": "Which stadium hosted the 2026 FIFA World Cup Final?", "q_ne": "सन् २०२६ को फिफा विश्वकपको फाइनल कुन रंगशालामा भएको थियो?", "opts": ["Estadio Azteca", "MetLife Stadium (NY/NJ)", "SoFi Stadium", "AT&T Stadium"], "ans": 1}, {"id": 195, "unit": "1.10", "q_en": "Which nation became the first to host the FIFA World Cup three times (1970, 1986, 2026)?", "q_ne": "तीन पटक फिफा विश्वकप आयोजना गर्ने पहिलो राष्ट्र कुन बन्यो?", "opts": ["USA", "Mexico", "Brazil", "Italy"], "ans": 1}, {"id": 196, "unit": "1.10", "q_en": "Who was awarded the 2026 Nobel Peace Prize?", "q_ne": "सन् २०२६ को नोबेल शान्ति पुरस्कार कसलाई प्रदान गरियो?", "opts": ["António Guterres", "Navanethem \"Navi\" Pillay", "Narges Mohammadi", "Maria Ressa"], "ans": 1}, {"id": 197, "unit": "1.10", "q_en": "When is the 2026 Nobel Peace Prize announced?", "q_ne": "सन् २०२६ को नोबेल शान्ति पुरस्कार कहिले घोषणा गरिएको थियो?", "opts": ["August 2026", "October 2026", "December 2026", "June 2026"], "ans": 1}, {"id": 198, "unit": "1.10", "q_en": "Which anniversary of establishment did BIMSTEC celebrate in June 2026?", "q_ne": "सन् २०२६ जुनमा बिमस्टेकले आफ्नो कति औं स्थापना दिवस मनायो?", "opts": ["25th", "27th", "29th", "30th"], "ans": 2}, {"id": 199, "unit": "1.10", "q_en": "Which country is Catherine Pollard (UN Caretaker SG from Jan 2027) from?", "q_ne": "सन् २०२७ जनवरीदेखि संयुक्त राष्ट्रसंघकी कार्यवाहक महासचिव क्याथरिन पोलार्ड कुन देशकी नागरिक हुन्?", "opts": ["Costa Rica", "Guyana", "Argentina", "UAE"], "ans": 1}, {"id": 200, "unit": "1.10", "q_en": "Which periodic plan is currently being implemented in Nepal (2081/82–2085/86)?", "q_ne": "नेपालमा हाल कुन आवधिक योजना कार्यान्वयनमा रहेको छ?", "opts": ["14th Plan", "15th Plan", "16th Plan", "17th Plan"], "ans": 2}];
+
+const PAGE_SIZE = 20;
+let state = {
+  order: RAW_QUESTIONS.map(q => q.id),
+  answers: {},     // qid -> selected index (0..3)
+  flagged: {},     // qid -> true
+  unitFilter: 'ALL',
+  statusFilter: 'ALL',
+  langMode: 'BOTH',
+  quizMode: 'PRACTICE',
+  examSubmitted: false,
+  search: '',
+  page: 1,
+  seconds: 0,
+  timerRunning: false,
+  timerId: null
+};
+
+try {
+  const saved = localStorage.getItem('bharatpur_200_mcq_v1');
+  if (saved) {
+    const p = JSON.parse(saved);
+    if (p && typeof p === 'object') {
+      state.answers = p.answers || {};
+      state.flagged = p.flagged || {};
+    }
+  }
+} catch (e) {}
+
+function saveState() {
+  try {
+    localStorage.setItem('bharatpur_200_mcq_v1', JSON.stringify({
+      answers: state.answers,
+      flagged: state.flagged
+    }));
+  } catch (e) {}
+}
+
+const byId = Object.fromEntries(RAW_QUESTIONS.map(q => [q.id, q]));
+const $ = (id) => document.getElementById(id);
+
+function showNotice(text, type, actions = []) {
+  const banner = $('notice-banner');
+  banner.className = 'mb-4 p-3 rounded-xl border text-sm font-medium flex flex-wrap items-center justify-between gap-3 ' + (
+    type === 'error' ? 'bg-rose-50 border-rose-200 text-rose-800' :
+    type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
+    'bg-amber-50 border-amber-200 text-amber-900'
+  );
+  $('notice-text').textContent = text;
+  const actBox = $('notice-actions');
+  actBox.innerHTML = '';
+  actions.forEach(a => {
+    const b = document.createElement('button');
+    b.className = a.cls || 'px-3 py-1 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-800';
+    b.textContent = a.label;
+    b.addEventListener('click', a.onClick);
+    actBox.appendChild(b);
+  });
+  banner.classList.remove('hidden');
+}
+
+function hideNotice() {
+  $('notice-banner').classList.add('hidden');
+}
+
+function getFilteredQuestions() {
+  const kw = state.search.trim().toLowerCase();
+  return state.order.map(id => byId[id]).filter(q => {
+    if (state.unitFilter !== 'ALL' && q.unit !== state.unitFilter) return false;
+    const ans = state.answers[q.id];
+    const hasAns = ans !== undefined;
+    if (state.statusFilter === 'UNANSWERED' && hasAns) return false;
+    if (state.statusFilter === 'WRONG' && (!hasAns || ans === q.ans)) return false;
+    if (state.statusFilter === 'FLAGGED' && !state.flagged[q.id]) return false;
+    if (kw) {
+      const hay = (q.q_en + ' ' + q.q_ne + ' ' + q.opts.join(' ') + ' ' + q.unit + ' q' + q.id).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+}
+
+function updateStats(filtered) {
+  let answered = 0, correct = 0, wrong = 0, flagged = 0;
+  for (const q of RAW_QUESTIONS) {
+    if (state.flagged[q.id]) flagged++;
+    const a = state.answers[q.id];
+    if (a !== undefined) {
+      answered++;
+      if (state.quizMode === 'PRACTICE' || state.examSubmitted) {
+        if (a === q.ans) correct++;
+        else wrong++;
+      }
+    }
+  }
+  const denom = correct + wrong;
+  const acc = denom > 0 ? Math.round((correct / denom) * 100) : 0;
+  $('stat-total').textContent = filtered.length;
+  $('stat-answered').textContent = answered;
+  $('stat-correct').textContent = (state.quizMode === 'PRACTICE' || state.examSubmitted) ? correct : '—';
+  $('stat-wrong').textContent = (state.quizMode === 'PRACTICE' || state.examSubmitted) ? wrong : '—';
+  $('stat-acc').textContent = (state.quizMode === 'PRACTICE' || state.examSubmitted) ? (acc + '%') : '—';
+  $('stat-flagged').textContent = flagged;
+  $('progress-bar').style.width = ((answered / RAW_QUESTIONS.length) * 100).toFixed(1) + '%';
+}
+
+function renderQuestions() {
+  const filtered = getFilteredQuestions();
+  updateStats(filtered);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (state.page > totalPages) state.page = totalPages;
+  if (state.page < 1) state.page = 1;
+
+  const start = (state.page - 1) * PAGE_SIZE;
+  const slice = filtered.slice(start, start + PAGE_SIZE);
+
+  $('curr-page').textContent = state.page;
+  $('total-pages').textContent = totalPages;
+  $('page-total').textContent = filtered.length;
+  $('page-range').textContent = filtered.length === 0 ? '0' : `${start + 1}–${Math.min(start + PAGE_SIZE, filtered.length)}`;
+  $('prev-page').disabled = state.page <= 1;
+  $('next-page').disabled = state.page >= totalPages;
+
+  $('submit-exam-btn').classList.toggle('hidden', state.quizMode !== 'EXAM' || state.examSubmitted);
+
+  const container = $('questions-list');
+  container.innerHTML = '';
+
+  if (slice.length === 0) {
+    container.innerHTML = '<div class="col-span-full bg-white border border-slate-200 rounded-xl p-10 text-center text-slate-500">No questions match your current filter. Try clearing the search or switching filters.</div>';
+    return;
+  }
+
+  const reveal = (state.quizMode === 'PRACTICE' || state.examSubmitted);
+  const letters = ['A', 'B', 'C', 'D'];
+
+  slice.forEach(q => {
+    const selected = state.answers[q.id];
+    const hasAns = selected !== undefined;
+    const isFlag = !!state.flagged[q.id];
+
+    const card = document.createElement('article');
+    card.id = 'q-card-' + q.id;
+    card.className = 'bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col gap-3';
+
+    // Top row
+    const top = document.createElement('div');
+    top.className = 'flex items-center justify-between gap-2';
+    top.innerHTML = `<div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Q${q.id}</span><span class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-800 text-xs font-medium">Unit ${q.unit}</span></div>`;
+
+    const flagBtn = document.createElement('button');
+    flagBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-md border ' + (
+      isFlag ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
+    );
+    flagBtn.textContent = isFlag ? '★ Flagged' : '☆ Flag';
+    flagBtn.addEventListener('click', () => {
+      state.flagged[q.id] = !state.flagged[q.id];
+      if (!state.flagged[q.id]) delete state.flagged[q.id];
+      saveState();
+      renderQuestions();
+    });
+    top.appendChild(flagBtn);
+    card.appendChild(top);
+
+    // Question text
+    const qBox = document.createElement('div');
+    if (state.langMode === 'BOTH' || state.langMode === 'EN') {
+      const pEn = document.createElement('p');
+      pEn.className = 'text-sm sm:text-[15px] font-semibold text-slate-900 leading-snug';
+      pEn.textContent = q.q_en;
+      qBox.appendChild(pEn);
+    }
+    if (state.langMode === 'BOTH' || state.langMode === 'NE') {
+      const pNe = document.createElement('p');
+      pNe.className = 'font-ne text-sm sm:text-[15px] font-medium text-slate-700 leading-relaxed mt-1';
+      pNe.textContent = q.q_ne;
+      qBox.appendChild(pNe);
+    }
+    card.appendChild(qBox);
+
+    // Options
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'grid grid-cols-1 gap-2';
+    q.opts.forEach((optText, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      let cls = 'opt-btn w-full text-left px-3 py-2 rounded-lg border text-sm flex items-start gap-2.5 ';
+      if (reveal && hasAns) {
+        if (i === q.ans) {
+          cls += 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold';
+        } else if (i === selected) {
+          cls += 'bg-rose-50 border-rose-500 text-rose-900 font-semibold';
+        } else {
+          cls += 'bg-slate-50 border-slate-200 text-slate-500';
+        }
+      } else if (selected === i) {
+        cls += 'bg-sky-50 border-sky-500 text-sky-900 font-semibold';
+      } else {
+        cls += 'bg-white border-slate-200 text-slate-800';
+      }
+      btn.className = cls;
+      btn.innerHTML = `<span class="shrink-0 w-5 h-5 rounded-full border border-current/25 flex items-center justify-center text-xs font-bold mt-0.5">${letters[i]}</span><span class="flex-1">${optText}</span>`;
+      btn.addEventListener('click', () => {
+        if (state.quizMode === 'PRACTICE' && state.answers[q.id] !== undefined) return;
+        if (state.quizMode === 'EXAM' && state.examSubmitted) return;
+        state.answers[q.id] = i;
+        saveState();
+        renderQuestions();
+      });
+      optsWrap.appendChild(btn);
+    });
+    card.appendChild(optsWrap);
+
+    // Feedback line
+    if (reveal && hasAns) {
+      const fb = document.createElement('div');
+      const ok = selected === q.ans;
+      fb.className = 'text-xs font-semibold pt-1 ' + (ok ? 'text-emerald-700' : 'text-rose-700');
+      fb.textContent = ok ? `✓ Correct (${letters[q.ans]})` : `✗ Incorrect · Correct answer: ${letters[q.ans]}) ${q.opts[q.ans]}`;
+      card.appendChild(fb);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+function renderPalette() {
+  const grid = $('palette-grid');
+  grid.innerHTML = '';
+  const reveal = (state.quizMode === 'PRACTICE' || state.examSubmitted);
+  state.order.forEach((qid, idx) => {
+    const q = byId[qid];
+    const ans = state.answers[qid];
+    const isFlag = !!state.flagged[qid];
+    const b = document.createElement('button');
+    let cls = 'nav-dot h-9 rounded-lg text-xs font-bold border ';
+    if (ans !== undefined) {
+      if (reveal) {
+        cls += ans === q.ans ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-rose-500 text-white border-rose-600';
+      } else {
+        cls += 'bg-sky-500 text-white border-sky-600';
+      }
+    } else {
+      cls += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
+    }
+    if (isFlag) cls += ' ring-2 ring-amber-400';
+    b.className = cls;
+    b.textContent = qid;
+    b.addEventListener('click', () => {
+      state.unitFilter = 'ALL';
+      state.statusFilter = 'ALL';
+      state.search = '';
+      $('unit-filter').value = 'ALL';
+      $('status-filter').value = 'ALL';
+      $('search-input').value = '';
+      state.page = Math.floor(idx / PAGE_SIZE) + 1;
+      $('palette-modal').classList.add('hidden');
+      renderQuestions();
+      setTimeout(() => {
+        const el = document.getElementById('q-card-' + qid);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    });
+    grid.appendChild(b);
+  });
+}
+
+function fmtTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function toggleTimer() {
+  if (state.timerRunning) {
+    clearInterval(state.timerId);
+    state.timerId = null;
+    state.timerRunning = false;
+    $('timer-toggle').textContent = 'Start';
+  } else {
+    state.timerRunning = true;
+    $('timer-toggle').textContent = 'Pause';
+    state.timerId = setInterval(() => {
+      state.seconds++;
+      $('timer-display').textContent = fmtTime(state.seconds);
+    }, 1000);
+  }
+}
+
+// Listeners
+$('unit-filter').addEventListener('change', (e) => { state.unitFilter = e.target.value; state.page = 1; renderQuestions(); });
+$('status-filter').addEventListener('change', (e) => { state.statusFilter = e.target.value; state.page = 1; renderQuestions(); });
+$('lang-mode').addEventListener('change', (e) => { state.langMode = e.target.value; renderQuestions(); });
+$('quiz-mode').addEventListener('change', (e) => {
+  state.quizMode = e.target.value;
+  state.examSubmitted = false;
+  hideNotice();
+  renderQuestions();
+});
+$('search-input').addEventListener('input', (e) => { state.search = e.target.value; state.page = 1; renderQuestions(); });
+
+$('prev-page').addEventListener('click', () => { state.page--; renderQuestions(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('next-page').addEventListener('click', () => { state.page++; renderQuestions(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+$('shuffle-btn').addEventListener('click', () => {
+  const arr = [...state.order];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  state.order = arr;
+  state.page = 1;
+  renderQuestions();
+  showNotice('Questions shuffled! Use Reset Answers if you want a fresh attempt.', 'info', [{ label: 'OK', onClick: hideNotice }]);
+});
+
+$('reset-btn').addEventListener('click', () => {
+  showNotice('Clear all saved answers and flags?', 'error', [
+    {
+      label: 'Yes, Clear All',
+      cls: 'px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700',
+      onClick: () => {
+        state.answers = {};
+        state.flagged = {};
+        state.examSubmitted = false;
+        saveState();
+        hideNotice();
+        renderQuestions();
+      }
+    },
+    { label: 'Cancel', onClick: hideNotice }
+  ]);
+});
+
+$('submit-exam-btn').addEventListener('click', () => {
+  state.examSubmitted = true;
+  if (state.timerRunning) toggleTimer();
+  let c = 0, a = 0;
+  for (const q of RAW_QUESTIONS) {
+    if (state.answers[q.id] !== undefined) {
+      a++;
+      if (state.answers[q.id] === q.ans) c++;
+    }
+  }
+  const pct = a > 0 ? Math.round((c / a) * 100) : 0;
+  renderQuestions();
+  showNotice(`Exam Graded! Answered ${a}/200 · Score: ${c} correct (${pct}% accuracy). Review highlighted cards below.`, 'success', [{ label: 'Dismiss', onClick: hideNotice }]);
+});
+
+$('timer-toggle').addEventListener('click', toggleTimer);
+$('timer-reset').addEventListener('click', () => {
+  if (state.timerRunning) toggleTimer();
+  state.seconds = 0;
+  $('timer-display').textContent = '00:00';
+});
+
+$('palette-toggle').addEventListener('click', () => {
+  renderPalette();
+  $('palette-modal').classList.remove('hidden');
+});
+$('palette-close').addEventListener('click', () => $('palette-modal').classList.add('hidden'));
+$('palette-modal').addEventListener('click', (e) => {
+  if (e.target === $('palette-modal')) $('palette-modal').classList.add('hidden');
+});
+
+renderQuestions();
+</script>
+</body>
+</html>
